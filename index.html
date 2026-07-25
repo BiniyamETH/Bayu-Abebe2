@@ -362,14 +362,14 @@
   .gallery{ background:var(--bg); }
   .gallery-grid{
     display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:26px;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
   }
   .gallery-item{
     position:relative;
     border-radius:8px;
     overflow:hidden;
-    aspect-ratio:4/3;
+    aspect-ratio:5/4;
     box-shadow:0 8px 24px rgba(16,24,29,0.12);
     border:1px solid #d9e1e3;
   }
@@ -802,12 +802,16 @@
 
     <div class="gallery-grid">
       <div class="gallery-item">
-        <img src="img/shop-main.webp" alt="Wide view of Bayu Abebe shop shelving with fittings stock">
+        <img src="img/shop-main.webp" alt="Wide view of Bayu Abebe shop shelving with fittings stock" style="object-position:top;">
         <span class="caption">Shop Interior</span>
       </div>
       <div class="gallery-item">
         <img src="img/valves-flanges.webp" alt="Cast iron gate valves and steel flanges on shelf">
         <span class="caption">Valves &amp; Flanges</span>
+      </div>
+      <div class="gallery-item">
+        <img src="img/store-corner.jpg" alt="Store corner with cabinet, desk and HDPE fittings shelving" style="object-position:top;">
+        <span class="caption">Store Corner</span>
       </div>
     </div>
   </div>
