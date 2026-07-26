@@ -15,6 +15,7 @@
     --cobalt:#2255C4;
     --navy:#16324F;
     --sky:#5B8FCC;
+    --aqua:#1AA6C4;
     --bg:#F7F8F9;
     --bg-soft:#EAEEEF;
     --white:#FFFFFF;
@@ -223,7 +224,6 @@
     background:var(--bg);
     position:relative;
     overflow:hidden;
-    border-bottom:1px solid #e4e9ea;
   }
   .hero::before{
     content:"";
@@ -244,9 +244,16 @@
     width:380px;
     height:380px;
     border-radius:50%;
-    background:radial-gradient(circle, rgba(78,126,147,0.14), transparent 70%);
+    background:radial-gradient(circle, rgba(26,166,196,0.14), transparent 70%);
     pointer-events:none;
   }
+  .wave-divider{
+    display:block;
+    width:100%;
+    height:auto;
+    line-height:0;
+  }
+  .wave-divider svg{ display:block; width:100%; height:56px; }
   .hero-grid{
     display:grid;
     grid-template-columns:1.1fr 1fr;
@@ -741,6 +748,18 @@
     </div>
   </div>
 </section>
+
+<div class="wave-divider">
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="waterGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#1AA6C4"/>
+        <stop offset="100%" stop-color="#2255C4"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,30 C150,60 350,0 600,25 C850,50 1050,5 1200,30 L1200,60 L0,60 Z" fill="url(#waterGradient)"/>
+  </svg>
+</div>
 
 <section class="products" id="products">
   <div class="container">
