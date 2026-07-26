@@ -465,8 +465,11 @@
     overflow:hidden;
     aspect-ratio:5/4;
     box-shadow:0 8px 24px rgba(16,24,29,0.12);
-    border:1px solid #d9e1e3;
+    border-top:4px solid var(--accent, var(--cobalt));
   }
+  .gallery-item.c1{ --accent:var(--cobalt); }
+  .gallery-item.c2{ --accent:var(--blue-grey); }
+  .gallery-item.c3{ --accent:var(--navy); }
   .gallery-item img{
     width:100%;
     height:100%;
@@ -477,13 +480,14 @@
   .gallery-item .caption{
     position:absolute;
     left:0; right:0; bottom:0;
-    background:linear-gradient(to top, rgba(16,24,29,0.9), transparent);
+    background:linear-gradient(to top, rgba(16,24,29,0.92), transparent);
     color:#fff;
     padding:44px 20px 18px;
     font-family:'Saira Condensed',sans-serif;
     text-transform:uppercase;
     font-size:1.1rem;
     letter-spacing:0.04em;
+    border-left:3px solid var(--accent, var(--cobalt));
   }
 
   /* Why us */
@@ -554,15 +558,19 @@
   .contact-row:first-of-type{ border-top:none; padding-top:0; }
   .contact-row .icn{
     width:42px; height:42px;
-    background:#fff;
+    background:var(--accent, var(--cobalt));
     border-radius:50%;
     display:flex;
     align-items:center;
     justify-content:center;
     flex-shrink:0;
-    box-shadow:0 2px 6px rgba(16,24,29,0.1);
+    box-shadow:0 2px 6px rgba(16,24,29,0.15);
   }
-  .contact-row .icn svg{ width:20px; height:20px; stroke:var(--cobalt); }
+  .contact-row .icn svg{ width:20px; height:20px; stroke:#fff; }
+  .contact-row:nth-of-type(1) .icn{ --accent:var(--cobalt); }
+  .contact-row:nth-of-type(2) .icn{ --accent:var(--blue-grey); }
+  .contact-row:nth-of-type(3) .icn{ --accent:#25D366; }
+  .contact-row:nth-of-type(4) .icn{ --accent:var(--navy); }
   .contact-row strong{
     display:block;
     font-family:'Saira Condensed',sans-serif;
@@ -606,12 +614,12 @@
   /* Footer */
   footer{
     background:var(--bg-soft);
-    border-top:1px solid #d9e1e3;
+    border-top:3px solid var(--cobalt);
     padding:26px 0;
     text-align:center;
   }
   footer p{ margin:0; color:#5c6a70; font-size:0.85rem; }
-  footer strong{ color:var(--black); }
+  footer strong{ color:var(--cobalt); }
 
   /* Floating WhatsApp */
   .float-whatsapp{
@@ -948,15 +956,15 @@
     </div>
 
     <div class="gallery-grid">
-      <div class="gallery-item">
+      <div class="gallery-item c1">
         <img src="img/shop-main.webp" alt="Wide view of Bayu Abebe shop shelving with fittings stock" style="object-position:top;">
         <span class="caption" data-i18n="gallery.caption1">Shop Interior</span>
       </div>
-      <div class="gallery-item">
+      <div class="gallery-item c2">
         <img src="img/valves-flanges.webp" alt="Cast iron gate valves and steel flanges on shelf">
         <span class="caption" data-i18n="gallery.caption2">Valves &amp; Flanges</span>
       </div>
-      <div class="gallery-item">
+      <div class="gallery-item c3">
         <img src="img/store-corner.jpg" alt="Store corner with cabinet, desk and HDPE fittings shelving" style="object-position:top;">
         <span class="caption" data-i18n="gallery.caption3">Store Corner</span>
       </div>
