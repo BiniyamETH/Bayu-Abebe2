@@ -13,8 +13,10 @@
     --blue-grey:#4E7E93;
     --black:#10181D;
     --cobalt:#2255C4;
-    --bg:#FFFFFF;
-    --bg-soft:#F2F5F6;
+    --navy:#16324F;
+    --sky:#5B8FCC;
+    --bg:#F7F8F9;
+    --bg-soft:#EAEEEF;
     --white:#FFFFFF;
     --radius:4px;
   }
@@ -85,8 +87,6 @@
   .btn:active{ transform:scale(0.97); }
   .btn-cobalt{ background:var(--cobalt); color:#fff; }
   .btn-cobalt:hover{ background:#1a45a3; }
-  .btn-outline{ background:transparent; border-color:#fff; color:#fff; }
-  .btn-outline:hover{ background:#fff; color:var(--black); }
   .btn-outline-dark{ background:transparent; border-color:var(--black); color:var(--black); }
   .btn-outline-dark:hover{ background:var(--black); color:#fff; }
   .btn-whatsapp{ background:#25D366; color:#0b1a10; }
@@ -97,20 +97,23 @@
     position:sticky;
     top:0;
     z-index:1000;
-    background:var(--black);
+    background:var(--bg);
     border-bottom:3px solid var(--cobalt);
+    box-shadow:0 2px 10px rgba(16,24,29,0.06);
   }
   .nav-wrap{
     display:flex;
     align-items:center;
     justify-content:space-between;
     height:76px;
+    gap:10px;
   }
   .logo{
     display:flex;
     align-items:center;
     gap:10px;
-    color:#fff;
+    color:var(--black);
+    min-width:0;
   }
   .logo-mark{
     width:48px;
@@ -133,6 +136,7 @@
     font-size:1.5rem;
     line-height:1.1;
     letter-spacing:0.02em;
+    white-space:nowrap;
   }
   .logo-text span{
     display:block;
@@ -143,6 +147,7 @@
     color:var(--blue-grey);
     letter-spacing:0.02em;
     margin-top:3px;
+    white-space:nowrap;
   }
   nav.main-nav{
     display:flex;
@@ -150,7 +155,7 @@
     gap:32px;
   }
   nav.main-nav a{
-    color:#e7ebec;
+    color:#2b3338;
     font-family:'Saira Condensed',sans-serif;
     text-transform:uppercase;
     font-weight:600;
@@ -160,8 +165,8 @@
     border-bottom:2px solid transparent;
     transition:border-color 0.15s ease, color 0.15s ease;
   }
-  nav.main-nav a:hover{ color:#fff; border-color:var(--cobalt); }
-  .header-actions{ display:flex; align-items:center; gap:14px; }
+  nav.main-nav a:hover{ color:var(--cobalt); border-color:var(--cobalt); }
+  .header-actions{ display:flex; align-items:center; gap:14px; flex-shrink:0; }
   .header-call{
     display:inline-flex;
     align-items:center;
@@ -170,7 +175,8 @@
   .lang-switch{
     display:flex;
     gap:2px;
-    background:#1c2830;
+    background:var(--bg-soft);
+    border:1px solid #d9e1e3;
     border-radius:5px;
     padding:3px;
     flex-shrink:0;
@@ -178,7 +184,7 @@
   .lang-switch button{
     background:none;
     border:none;
-    color:#9fadb3;
+    color:#5c6a70;
     font-family:'Saira Condensed',sans-serif;
     text-transform:uppercase;
     font-weight:700;
@@ -189,7 +195,7 @@
     cursor:pointer;
     transition:background 0.15s ease, color 0.15s ease;
   }
-  .lang-switch button:hover{ color:#fff; }
+  .lang-switch button:hover{ color:var(--black); }
   .lang-switch button.active{ background:var(--cobalt); color:#fff; }
   .burger{
     display:none;
@@ -202,19 +208,44 @@
     align-items:center;
     gap:5px;
     cursor:pointer;
+    flex-shrink:0;
   }
   .burger span{
     display:block;
     width:24px;
     height:2px;
-    background:#fff;
+    background:var(--black);
   }
+  .lang-switch-mobile{ display:none; }
 
   /* Hero */
   .hero{
-    background:var(--black);
+    background:var(--bg);
     position:relative;
     overflow:hidden;
+    border-bottom:1px solid #e4e9ea;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-120px;
+    right:-120px;
+    width:420px;
+    height:420px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(34,85,196,0.14), transparent 70%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    bottom:-160px;
+    left:-140px;
+    width:380px;
+    height:380px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(78,126,147,0.14), transparent 70%);
+    pointer-events:none;
   }
   .hero-grid{
     display:grid;
@@ -222,10 +253,11 @@
     align-items:center;
     gap:40px;
     padding:70px 0;
+    position:relative;
   }
   .hero-content .eyebrow{ color:var(--blue-grey); }
   .hero-content h1{
-    color:#fff;
+    color:var(--black);
     font-size:clamp(2.4rem,5vw,3.6rem);
     line-height:1.05;
   }
@@ -234,7 +266,7 @@
     color:var(--cobalt);
   }
   .hero-content p{
-    color:#c4ced1;
+    color:#3c4a50;
     font-size:1.05rem;
     max-width:520px;
   }
@@ -245,12 +277,15 @@
     margin-top:40px;
     flex-wrap:wrap;
   }
-  .hero-stats div{ border-left:3px solid var(--cobalt); padding-left:14px; }
+  .hero-stats div{ border-left:3px solid var(--accent, var(--cobalt)); padding-left:14px; }
+  .hero-stats div:nth-child(1){ --accent:var(--cobalt); }
+  .hero-stats div:nth-child(2){ --accent:var(--blue-grey); }
+  .hero-stats div:nth-child(3){ --accent:var(--navy); }
   .hero-stats strong{
     display:block;
     font-family:'Saira Condensed',sans-serif;
     font-size:1.8rem;
-    color:#fff;
+    color:var(--accent, var(--cobalt));
     line-height:1;
   }
   .hero-stats span{
@@ -263,8 +298,8 @@
     position:relative;
     border-radius:6px;
     overflow:hidden;
-    border:4px solid #1c2830;
-    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+    border:4px solid var(--cobalt);
+    box-shadow:0 20px 50px rgba(34,85,196,0.2);
   }
   .hero-photo img{
     width:100%;
@@ -297,26 +332,29 @@
     background:#fff;
     border-radius:6px;
     padding:28px 22px;
-    border-top:4px solid var(--blue-grey);
+    border-top:4px solid var(--accent, var(--blue-grey));
     box-shadow:0 4px 14px rgba(16,24,29,0.06);
-    transition:transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    transition:transform 0.18s ease, box-shadow 0.18s ease;
   }
   .product-card:hover{
     transform:translateY(-6px);
     box-shadow:0 14px 28px rgba(16,24,29,0.12);
-    border-top-color:var(--cobalt);
   }
+  .product-card.c1{ --accent:var(--cobalt); }
+  .product-card.c2{ --accent:var(--blue-grey); }
+  .product-card.c3{ --accent:var(--navy); }
+  .product-card.c4{ --accent:var(--black); }
   .product-icon{
     width:56px;
     height:56px;
     border-radius:50%;
-    background:var(--bg-soft);
+    background:var(--accent, var(--bg-soft));
     display:flex;
     align-items:center;
     justify-content:center;
     margin-bottom:18px;
   }
-  .product-icon svg{ width:28px; height:28px; stroke:var(--cobalt); }
+  .product-icon svg{ width:28px; height:28px; stroke:#fff; }
   .product-card h3{ font-size:1.35rem; margin-bottom:8px; }
   .product-card p{ color:#4a5a61; font-size:0.92rem; margin-bottom:14px; }
   .product-card ul li{
@@ -333,7 +371,7 @@
     content:"";
     width:6px;
     height:6px;
-    background:var(--cobalt);
+    background:var(--accent, var(--cobalt));
     border-radius:50%;
     flex-shrink:0;
   }
@@ -419,18 +457,18 @@
 
   /* Why us */
   .why-us{
-    background:var(--black);
-    color:#fff;
+    background:var(--bg);
+    color:var(--black);
     position:relative;
   }
   .why-us::before{
     content:"";
     position:absolute;
     inset:0;
-    background:linear-gradient(135deg, rgba(34,85,196,0.08), transparent 60%);
+    background:linear-gradient(135deg, rgba(34,85,196,0.05), transparent 60%);
     pointer-events:none;
   }
-  .why-us .section-head p{ color:#aebac0; }
+  .why-us .section-head p{ color:#3c4a50; }
   .why-us .eyebrow{ color:var(--blue-grey); }
   .why-grid{
     display:grid;
@@ -438,23 +476,28 @@
     gap:24px;
   }
   .why-card{
-    background:#182229;
-    border:1px solid #26333b;
+    background:var(--bg-soft);
+    border:1px solid #d9e1e3;
+    border-top:3px solid var(--accent, var(--cobalt));
     border-radius:6px;
     padding:26px 22px;
     transition:border-color 0.2s ease, transform 0.2s ease;
   }
-  .why-card:hover{ border-color:var(--cobalt); transform:translateY(-4px); }
+  .why-card:hover{ transform:translateY(-4px); }
+  .why-card.c1{ --accent:var(--cobalt); }
+  .why-card.c2{ --accent:var(--blue-grey); }
+  .why-card.c3{ --accent:var(--navy); }
+  .why-card.c4{ --accent:var(--black); }
   .why-num{
     font-family:'Saira Condensed',sans-serif;
     font-size:2.2rem;
     font-weight:800;
-    color:var(--cobalt);
+    color:var(--accent, var(--cobalt));
     line-height:1;
     margin-bottom:10px;
   }
-  .why-card h3{ color:#fff; font-size:1.2rem; margin-bottom:8px; }
-  .why-card p{ color:#9fadb3; font-size:0.9rem; margin-bottom:0; }
+  .why-card h3{ color:var(--black); font-size:1.2rem; margin-bottom:8px; }
+  .why-card p{ color:#4a5a61; font-size:0.9rem; margin-bottom:0; }
 
   /* Contact */
   .contact{ background:#fff; }
@@ -509,34 +552,35 @@
   .hours-table tr:first-child td{ border-top:none; }
   .hours-table td:last-child{ text-align:right; font-weight:700; color:var(--cobalt); }
   .contact-cta{
-    background:var(--black);
+    background:var(--bg-soft);
     border-radius:8px;
     padding:36px;
-    color:#fff;
+    color:var(--black);
     display:flex;
     flex-direction:column;
     justify-content:center;
+    border-right:5px solid var(--cobalt);
   }
-  .contact-cta h3{ color:#fff; font-size:1.6rem; }
-  .contact-cta p{ color:#aebac0; }
+  .contact-cta h3{ color:var(--black); font-size:1.6rem; }
+  .contact-cta p{ color:#4a5a61; }
   .contact-cta .btn{ width:100%; margin-top:10px; }
   .map-box{
     margin-top:20px;
     border-radius:6px;
     overflow:hidden;
-    border:1px solid #26333b;
+    border:1px solid #d9e1e3;
   }
   .map-box iframe{ width:100%; height:180px; border:0; display:block; }
 
   /* Footer */
   footer{
-    background:var(--black);
-    border-top:1px solid #26333b;
+    background:var(--bg-soft);
+    border-top:1px solid #d9e1e3;
     padding:26px 0;
     text-align:center;
   }
-  footer p{ margin:0; color:#7c8a90; font-size:0.85rem; }
-  footer strong{ color:#c4ced1; }
+  footer p{ margin:0; color:#5c6a70; font-size:0.85rem; }
+  footer strong{ color:var(--black); }
 
   /* Floating WhatsApp */
   .float-whatsapp{
@@ -561,18 +605,22 @@
   @media (max-width: 900px){
     .hero-grid{ grid-template-columns:1fr; padding:44px 0; }
     .hero-photo{ order:-1; }
+    .hero-photo img{ aspect-ratio:4/3; }
     .product-grid{ grid-template-columns:repeat(2,1fr); }
     .why-grid{ grid-template-columns:repeat(2,1fr); }
     .gallery-grid{ grid-template-columns:repeat(2,1fr); }
     .contact-grid{ grid-template-columns:1fr; }
   }
   @media (max-width: 720px){
+    .logo-mark{ width:38px; height:38px; font-size:1.15rem; border-radius:5px; }
+    .logo-text{ font-size:1.1rem; }
+    .logo-text span{ font-size:0.62rem; }
     nav.main-nav{
       position:absolute;
       top:76px;
       left:0;
       right:0;
-      background:var(--black);
+      background:#fff;
       flex-direction:column;
       align-items:flex-start;
       gap:0;
@@ -580,28 +628,41 @@
       overflow:hidden;
       transition:max-height 0.25s ease;
       border-bottom:3px solid var(--cobalt);
+      box-shadow:0 10px 20px rgba(16,24,29,0.1);
     }
-    nav.main-nav.open{ max-height:340px; }
+    nav.main-nav.open{ max-height:420px; }
     nav.main-nav a{
       width:100%;
       padding:14px 20px;
-      border-bottom:1px solid #202b32;
+      border-bottom:1px solid #e4e9ea;
       border-left:3px solid transparent;
     }
-    nav.main-nav a:hover{ border-left-color:var(--cobalt); border-bottom-color:#202b32; }
+    nav.main-nav a:hover{ border-left-color:var(--cobalt); border-bottom-color:#e4e9ea; color:var(--cobalt); }
     .burger{ display:flex; }
     .header-call span.call-label{ display:none; }
     .hero-stats{ gap:20px; }
-    .lang-switch button{ padding:6px 7px; font-size:0.72rem; }
-  }
-  @media (max-width: 400px){
-    .lang-switch button{ padding:5px 5px; font-size:0.66rem; }
+    .header-actions .lang-switch{ display:none; }
+    .lang-switch-mobile{
+      display:flex;
+      width:100%;
+      padding:14px 20px;
+      background:var(--bg-soft);
+    }
+    .lang-switch-mobile .lang-switch{
+      width:100%;
+      background:#fff;
+    }
+    .lang-switch-mobile button{ flex:1; }
   }
   @media (max-width: 560px){
     section{ padding:48px 0; }
     .product-grid{ grid-template-columns:1fr; }
     .why-grid{ grid-template-columns:1fr; }
     .gallery-grid{ grid-template-columns:1fr; }
+    .logo-text span{ display:none; }
+  }
+  @media (max-width: 400px){
+    .logo-text{ font-size:0.95rem; }
   }
 </style>
 </head>
@@ -623,10 +684,17 @@
       <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
       <a href="#why-us" data-i18n="nav.whyUs">Why Us</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <div class="lang-switch-mobile">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" class="active">EN</button>
+          <button type="button" data-lang="am">AM</button>
+          <button type="button" data-lang="so">SO</button>
+        </div>
+      </div>
     </nav>
 
     <div class="header-actions">
-      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+      <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" data-lang="en" class="active">EN</button>
         <button type="button" data-lang="am">AM</button>
         <button type="button" data-lang="so">SO</button>
@@ -650,7 +718,7 @@
       <p data-i18n="hero.desc">Bayu Abebe Water Equipment Importer supplies HDPE compression fittings, cast iron gate valves, steel flanges and adaptors to contractors, water bureaus, farmers and plumbers across the Somali Region.</p>
       <div class="hero-actions">
         <a href="tel:+251915744194" class="btn btn-cobalt"><span data-i18n="hero.callNow">Call Now</span>: +251 91 574 4194</a>
-        <a href="https://wa.me/251915744194" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="hero.whatsappUs">WhatsApp Us</a>
+        <a href="https://wa.me/251915744194" target="_blank" rel="noopener" class="btn btn-outline-dark" data-i18n="hero.whatsappUs">WhatsApp Us</a>
       </div>
       <div class="hero-stats">
         <div>
@@ -684,7 +752,7 @@
 
     <div class="product-grid">
 
-      <div class="product-card">
+      <div class="product-card c1">
         <div class="product-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 12a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4M4 12a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4"/><circle cx="4" cy="12" r="2"/><circle cx="20" cy="12" r="2"/></svg>
         </div>
@@ -697,7 +765,7 @@
         </ul>
       </div>
 
-      <div class="product-card">
+      <div class="product-card c2">
         <div class="product-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M8 12h8"/></svg>
         </div>
@@ -710,7 +778,7 @@
         </ul>
       </div>
 
-      <div class="product-card">
+      <div class="product-card c3">
         <div class="product-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
         </div>
@@ -723,7 +791,7 @@
         </ul>
       </div>
 
-      <div class="product-card">
+      <div class="product-card c4">
         <div class="product-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v9a4 4 0 0 0 4 4h5"/><path d="M20 20v-9a4 4 0 0 0-4-4H9"/></svg>
         </div>
@@ -855,27 +923,27 @@
   <div class="container">
     <div class="section-head">
       <span class="eyebrow" data-i18n="why.eyebrow">Why Choose Us</span>
-      <h2 style="color:#fff;" data-i18n="why.title">Built On Trust In The Field</h2>
+      <h2 data-i18n="why.title">Built On Trust In The Field</h2>
       <p data-i18n="why.desc">Contractors, water bureaus and farmers across the Somali Region rely on us for genuine stock.</p>
     </div>
 
     <div class="why-grid">
-      <div class="why-card">
+      <div class="why-card c1">
         <div class="why-num">01</div>
         <h3 data-i18n="why.card1.title">Genuine Imports</h3>
         <p data-i18n="why.card1.desc">All fittings and valves are directly imported, not sourced second-hand.</p>
       </div>
-      <div class="why-card">
+      <div class="why-card c2">
         <div class="why-num">02</div>
         <h3 data-i18n="why.card2.title">Wide Size Range</h3>
         <p data-i18n="why.card2.desc">DN20 to DN110 HDPE fittings, plus large-diameter elbows and tees in stock.</p>
       </div>
-      <div class="why-card">
+      <div class="why-card c3">
         <div class="why-num">03</div>
         <h3 data-i18n="why.card3.title">Trusted By Contractors</h3>
         <p data-i18n="why.card3.desc">Regular supplier to water bureaus, plumbers, contractors and farmers.</p>
       </div>
-      <div class="why-card">
+      <div class="why-card c4">
         <div class="why-num">04</div>
         <h3 data-i18n="why.card4.title">Local &amp; Reachable</h3>
         <p data-i18n="why.card4.desc">Based in Jijiga with fast phone and WhatsApp response for orders.</p>
@@ -1145,7 +1213,7 @@
   const englishText = new Map();
   i18nElements.forEach(el => englishText.set(el, el.innerHTML));
 
-  const langSwitch = document.getElementById('langSwitch');
+  const langSwitches = document.querySelectorAll('.lang-switch');
 
   function setLanguage(lang) {
     i18nElements.forEach(el => {
@@ -1157,16 +1225,18 @@
       }
     });
     document.documentElement.lang = lang;
-    langSwitch.querySelectorAll('button').forEach(btn => {
+    document.querySelectorAll('.lang-switch button[data-lang]').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
     });
     localStorage.setItem('bf_lang', lang);
   }
 
-  langSwitch.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-lang]');
-    if (!btn) return;
-    setLanguage(btn.getAttribute('data-lang'));
+  langSwitches.forEach(group => {
+    group.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-lang]');
+      if (!btn) return;
+      setLanguage(btn.getAttribute('data-lang'));
+    });
   });
 
   const savedLang = localStorage.getItem('bf_lang');
